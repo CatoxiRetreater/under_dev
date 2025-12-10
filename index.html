@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Portfolio – Under Development</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #292f45 0, #050814 45%, #020308 100%);
+      color: #f5f5f7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      overflow: hidden;
+    }
+
+    /* Animated gradient orbs */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.25;
+      pointer-events: none;
+      mix-blend-mode: screen;
+      animation: float 18s ease-in-out infinite alternate;
+      z-index: 0;
+    }
+
+    .orb--one {
+      width: 420px;
+      height: 420px;
+      background: #5b5bff;
+      top: -80px;
+      left: -40px;
+    }
+
+    .orb--two {
+      width: 380px;
+      height: 380px;
+      background: #ff4f8b;
+      bottom: -60px;
+      right: -40px;
+      animation-delay: 4s;
+    }
+
+    @keyframes float {
+      0%   { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(40px, -40px, 0); }
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      width: 100%;
+    }
+
+    .card {
+      background: rgba(10, 10, 20, 0.88);
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.85),
+        0 0 0 1px rgba(255, 255, 255, 0.03);
+      padding: 2.75rem 2.5rem 2.4rem;
+      backdrop-filter: blur(18px);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(91, 91, 255, 0.15), rgba(255, 79, 139, 0.12));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #c7cbff;
+      margin-bottom: 1.5rem;
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #40ff9e;
+      box-shadow: 0 0 8px rgba(64, 255, 158, 0.9);
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 2.6rem);
+      line-height: 1.15;
+      margin-bottom: 0.85rem;
+    }
+
+    h1 span.gradient {
+      background: linear-gradient(120deg, #9f9fff, #ff7ac4);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .subtitle {
+      font-size: 0.98rem;
+      line-height: 1.6;
+      color: #c2c4d6;
+      max-width: 36rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .highlight {
+      color: #f9f9ff;
+      font-weight: 500;
+    }
+
+    .status-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.88rem;
+      color: #b8bad0;
+      margin-bottom: 1.2rem;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #ffd66b;
+      box-shadow: 0 0 10px rgba(255, 214, 107, 0.9);
+    }
+
+    .progress {
+      position: relative;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      overflow: hidden;
+      margin-bottom: 2.1rem;
+    }
+
+    .progress-fill {
+      position: absolute;
+      inset: 0;
+      width: 72%;
+      background: linear-gradient(90deg, #5b5bff, #ff7ac4, #40ff9e);
+      background-size: 200% 100%;
+      animation: shimmer 3.2s linear infinite;
+    }
+
+    @keyframes shimmer {
+      0%   { background-position: 0% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+      margin-bottom: 1.4rem;
+    }
+
+    .btn-primary {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1.6rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 0.96rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      background: linear-gradient(135deg, #6464ff, #ff6aa6);
+      color: #0b0b13;
+      box-shadow:
+        0 15px 35px rgba(0, 0, 0, 0.9),
+        0 0 0 1px rgba(255, 255, 255, 0.15);
+      transition:
+        transform 0.16s ease-out,
+        box-shadow 0.16s ease-out,
+        filter 0.16s ease-out;
+    }
+
+    .btn-primary span.icon {
+      font-size: 1.1rem;
+      transform: translateY(1px);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px) scale(1.01);
+      filter: brightness(1.05);
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.96),
+        0 0 0 1px rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0) scale(0.99);
+      box-shadow:
+        0 10px 24px rgba(0, 0, 0, 0.9),
+        0 0 0 1px rgba(255, 255, 255, 0.15);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.6rem 1.1rem;
+      border-radius: 999px;
+      border: 1px dashed rgba(255, 255, 255, 0.18);
+      font-size: 0.86rem;
+      text-decoration: none;
+      color: #c4c6e0;
+      cursor: default;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .btn-ghost-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #40ff9e;
+    }
+
+    .small-note {
+      font-size: 0.8rem;
+      color: #8a8eaa;
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 2.1rem 1.6rem 1.9rem;
+        border-radius: 18px;
+      }
+      .subtitle {
+        font-size: 0.9rem;
+      }
+      .actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .btn-primary,
+      .btn-ghost {
+        justify-content: center;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- soft glowing background orbs -->
+  <div class="orb orb--one"></div>
+  <div class="orb orb--two"></div>
+
+  <div class="wrapper">
+    <main class="card" aria-label="Portfolio under development notice">
+      <div class="pill">
+        <span class="pill-dot"></span>
+        <span>Portfolio Update in Progress</span>
+      </div>
+
+      <h1>
+        This <span class="gradient">Portfolio</span> is currently under development.
+      </h1>
+
+      <p class="subtitle">
+        I’m rebuilding my portfolio with a fresher design, better performance, and a more polished experience.
+        While this new version is being prepared, you can still explore my
+        <span class="highlight">previous portfolio</span> using the button below.
+      </p>
+
+      <div class="status-bar">
+        <span class="status-dot"></span>
+        <span>Working behind the scenes · New version coming soon</span>
+      </div>
+
+      <div class="progress" aria-hidden="true">
+        <div class="progress-fill"></div>
+      </div>
+
+      <div class="actions">
+        <!-- Button that redirects to your previous portfolio -->
+        <a
+          class="btn-primary"
+          href="https://catoxiretreater.github.io/Portfolio/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>View Previous Portfolio</span>
+          <span class="icon">↗</span>
+        </a>
+
+        <div class="btn-ghost">
+          <span class="btn-ghost-dot"></span>
+          <span>New build: in progress</span>
+        </div>
+      </div>
+
+      <p class="small-note">
+        Feel free to bookmark this page – it’ll automatically show the new portfolio once it’s ready.
+      </p>
+    </main>
+  </div>
+</body>
+</html>
